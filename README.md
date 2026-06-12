@@ -48,3 +48,5 @@ npm start
 ## Observacao
 
 Este lancador depende de Node.js. No computador atual, ele tenta usar primeiro o Node incluido no ambiente do Codex; se nao encontrar, tenta usar o comando `node` instalado no Windows.
+
+TESTE
