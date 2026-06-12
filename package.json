@@ -1,0 +1,16 @@
+{
+  "name": "nomenclatura-dnit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gerador e validador de nomenclatura para entrega de estudos e projetos conforme regra DNIT.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "dnit",
+    "nomenclatura",
+    "projetos"
+  ],
+  "author": "",
+  "license": "MIT"
+}

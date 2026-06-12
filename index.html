@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nomenclatura DNIT</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="Cabecalho">
+        <div class="brand-mark">ND</div>
+        <div>
+          <strong>Nomenclatura DNIT</strong>
+          <span>Controle de arquivos de projeto</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">DNIT &bull; Estudos e Projetos</p>
+          <h1>Nomenclatura de Arquivos</h1>
+          <p class="lead">Monte nomes padronizados com validacao imediata para fase, intervencao, disciplina, rodovia, trecho e versao.</p>
+        </div>
+        <div class="rule-preview" aria-label="Formato do nome">
+          <span>FASE</span>
+          <span>TIPO</span>
+          <span>DISCIPLINA</span>
+          <span>RODOVIA</span>
+          <span>TRECHO</span>
+          <span>VERSAO</span>
+        </div>
+      </section>
+
+      <section class="contract-upload">
+        <div class="panel upload-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Numero do Contrato</h2>
+              <p>Informe o numero do contrato para identificacao do projeto.</p>
+            </div>
+            <span class="upload-badge" id="uploadBadge"></span>
+          </div>
+          <div class="contract-input-row">
+            <label class="full-label" style="flex:1">
+              Numero do contrato
+              <input id="contractNumber" placeholder="Ex: 0123/2024" />
+            </label>
+            <button id="contractApplyButton" type="button">Aplicar</button>
+          </div>
+          <div class="feedback" id="uploadFeedback" role="status"></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel generator-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Gerar Nome</h2>
+              <p>Preencha os dados do projeto.</p>
+            </div>
+            <button class="ghost-button" id="clearButton" type="button">Limpar</button>
+          </div>
+
+          <form id="generatorForm" class="form-grid">
+            <label class="wide-field">
+              Selecionar projeto
+              <select id="projeto"></select>
+            </label>
+
+            <label>
+              Fase do projeto
+              <select id="fase" required></select>
+            </label>
+
+            <label>
+              Tipo de intervencao
+              <select id="tipo" required></select>
+            </label>
+
+            <label>
+              Disciplina
+              <select id="disciplina" required></select>
+            </label>
+
+            <label>
+              Numero da BR
+              <input id="br" inputmode="numeric" maxlength="3" placeholder="020" required />
+            </label>
+
+            <label>
+              UF
+              <input id="uf" maxlength="2" placeholder="BA" required />
+            </label>
+
+            <label>
+              Km inicial
+              <input id="kmInicial" inputmode="decimal" placeholder="30" required />
+            </label>
+
+            <label>
+              Km final
+              <input id="kmFinal" inputmode="decimal" placeholder="150" required />
+            </label>
+
+            <label>
+              Versao
+              <input id="versao" inputmode="numeric" placeholder="2" required />
+            </label>
+          </form>
+
+          <div class="result-box">
+            <span>Nome gerado</span>
+            <output id="generatedName">PE_IMP_PAV_BR-020-BA_km30-km150_V2</output>
+            <button id="copyButton" type="button">Copiar</button>
+          </div>
+
+          <div class="feedback" id="generatorFeedback" role="status"></div>
+        </div>
+
+        <div class="panel validator-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Validar Nome Existente</h2>
+              <p>Cole um nome de arquivo.</p>
+            </div>
+          </div>
+
+          <label class="full-label">
+            Nome do arquivo
+            <input id="nameToValidate" placeholder="PE_IMP_PAV_BR-020-BA_km30-km150_V2" />
+          </label>
+
+          <button id="validateButton" type="button">Validar</button>
+
+          <div id="validationResult" class="validation-result"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
